@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ state.exercise_label }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #101010; color: #eee; margin: 0; }
+    .wrap { max-width: 980px; margin: 18px auto; padding: 12px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    button { padding: 10px 14px; border-radius: 8px; border: none; cursor: pointer; background: #c0392b; color: #fff; }
+    .video { width: 100%; border-radius: 10px; border: 1px solid #333; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <h2 style="margin: 0;">{{ state.exercise_label }}</h2>
+        <p style="margin: 5px 0 12px 0;">User: {{ state.user_name }}</p>
+      </div>
+      <form action="/stop/{{ sid }}" method="post">
+        <button type="submit">Stop & Save Score</button>
+      </form>
+    </div>
+    <img class="video" src="/video_feed/{{ sid }}" alt="Live pose stream" />
+  </div>
+</body>
+</html>

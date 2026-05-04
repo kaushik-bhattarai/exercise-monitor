@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercise Monitor</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #111; color: #eee; margin: 0; }
+    .wrap { max-width: 760px; margin: 30px auto; padding: 20px; }
+    input, select, button { width: 100%; padding: 12px; margin-top: 10px; border-radius: 8px; border: 1px solid #333; background: #1d1d1d; color: #eee; }
+    button { cursor: pointer; background: #0a7d58; }
+    .card { background: #171717; padding: 18px; border-radius: 10px; border: 1px solid #2c2c2c; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Exercise Monitor (Python Web)</h1>
+    <div class="card">
+      <form action="/start" method="post">
+        <label>Your Name</label>
+        <input type="text" name="user_name" required placeholder="Enter your name" />
+        <label>Select Exercise</label>
+        <select name="exercise" required>
+          {% for key, label in exercises.items() %}
+            <option value="{{ key }}">{{ label }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit">Start Session</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

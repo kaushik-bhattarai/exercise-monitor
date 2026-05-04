@@ -1,0 +1,47 @@
+name: exercise-monitor
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: pose-db
+    environment:
+      POSTGRES_DB: pose_scores
+      POSTGRES_USER: pose_user
+      POSTGRES_PASSWORD: pose_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    container_name: pose-backend
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: pose_scores
+      DB_USER: pose_user
+      DB_PASSWORD: pose_password
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+
+  webapp:
+    build: ./webapp
+    container_name: pose-webapp
+    depends_on:
+      - backend
+    ports:
+      - "8080:8080"
+    environment:
+      API_BASE: "http://backend:5000/api"
+    devices:
+      - "/dev/video0:/dev/video0"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

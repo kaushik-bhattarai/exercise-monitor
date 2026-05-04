@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session Result</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #111; color: #eee; margin: 0; }
+    .wrap { max-width: 760px; margin: 30px auto; padding: 20px; }
+    .card { background: #171717; padding: 18px; border-radius: 10px; border: 1px solid #2c2c2c; }
+    .new { margin-top: 12px; padding: 12px; border-radius: 8px; background: #15b86f; color: #031d12; font-weight: bold; animation: pulse .7s infinite alternate; }
+    @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.03); } }
+    a { color: #71c9ff; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Session Complete</h1>
+    <div class="card">
+      <p><strong>User:</strong> {{ state.user_name }}</p>
+      <p><strong>Exercise:</strong> {{ state.exercise_label }}</p>
+      {% if state.exercise == "plank" %}
+        <p><strong>Score:</strong> {{ "%.1f"|format(score|float) }}s</p>
+        <p><strong>Highscore:</strong> {{ "%.1f"|format(best|float) }}s</p>
+      {% else %}
+        <p><strong>Score:</strong> {{ score|int }}</p>
+        <p><strong>Highscore:</strong> {{ best|int }}</p>
+      {% endif %}
+
+      {% if is_new %}
+        <div class="new">New Highscore! Great job! 🔥</div>
+        <audio autoplay>
+          <source src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg" type="audio/ogg">
+        </audio>
+      {% endif %}
+
+      <p style="margin-top: 14px;"><a href="/">Start another session</a></p>
+    </div>
+  </div>
+</body>
+</html>
